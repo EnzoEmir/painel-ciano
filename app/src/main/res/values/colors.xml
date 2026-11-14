@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta copiada do rascunho-launcher.html. -->
+<resources>
+    <color name="background">#0B0D10</color>
+    <color name="block_background">#15181D</color>
+    <!-- Bloco pressionado: mais escuro, quase o fundo (troca instantânea, sem animação). -->
+    <color name="block_background_pressed">#0F1216</color>
+    <color name="text_primary">#E6E8EB</color>
+    <color name="text_secondary">#9AA3AD</color>
+    <!-- Título do cartão Bluetooth quando NÃO há aparelho conectado. -->
+    <color name="text_disconnected_title">#C3C9D0</color>
+    <color name="accent">#22D3EE</color>
+    <!-- Círculo do ícone Bluetooth quando desconectado. -->
+    <color name="circle_disconnected">#22262D</color>
+</resources>

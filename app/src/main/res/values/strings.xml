@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Todos os textos do app, em pt-BR. -->
+<resources>
+    <string name="app_name">Painel</string>
+
+    <!-- Nomes dos atalhos (também usados nos avisos). -->
+    <string name="shortcut_carlink">Carlink</string>
+    <string name="shortcut_carlink_subtitle">Android Auto</string>
+    <string name="shortcut_radio">Rádio</string>
+    <string name="shortcut_bluetooth">Bluetooth</string>
+    <string name="shortcut_equalizer">Equalizador</string>
+    <string name="shortcut_settings">Configurações</string>
+    <string name="shortcut_apps">Apps</string>
+
+    <!-- Cartão do Bluetooth. -->
+    <string name="bluetooth_connected">Conectado</string>
+    <string name="bluetooth_no_device_title">Bluetooth</string>
+    <string name="bluetooth_no_device_subtitle">Nenhum aparelho conectado</string>
+
+    <!-- Avisos curtos (Toast). %1$s = nome do app. -->
+    <string name="warning_app_not_installed">%1$s: app não instalado</string>
+    <string name="warning_app_disabled">%1$s: app desativado</string>
+    <string name="warning_app_failed_to_open">%1$s: não foi possível abrir</string>
+
+    <!-- Gaveta de apps. -->
+    <string name="drawer_title">Apps</string>
+    <string name="drawer_back">Voltar</string>
+    <string name="drawer_empty">Nenhum app encontrado</string>
+
+    <!-- Descrições para acessibilidade. -->
+    <string name="content_description_open_carlink">Abrir Carlink</string>
+</resources>

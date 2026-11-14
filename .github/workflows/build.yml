@@ -1,0 +1,78 @@
+# Compila o APK de debug na nuvem do GitHub a cada push (ou manualmente na aba Actions).
+# Nada de Android Studio/SDK no seu PC: a máquina do GitHub já vem com o SDK do Android.
+name: Compilar APK
+
+on:
+  push:
+  workflow_dispatch: # Botão "Run workflow" na aba Actions.
+
+# Permissão mínima: o workflow só consegue LER o repositório (não altera nada).
+permissions:
+  contents: read
+
+# Dois pushes seguidos: o build antigo é cancelado (economiza minutos).
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      # Cada action é fixada pelo SHA do commit (imutável); o comentário mostra a versão.
+      # Uma tag como "v7" pode ser movida; um SHA não.
+      - name: Baixar o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # Não deixa o token do GitHub salvo no disco do build.
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Valida o gradle-wrapper.jar contra os checksums oficiais do Gradle e guarda cache
+      # das dependências (builds seguintes ficam mais rápidos).
+      # cache-provider: basic = cache 100% open-source (o padrão "enhanced" é proprietário).
+      # O cache NÃO conta nos 500 MB de artefatos.
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          add-job-summary: on-failure
+
+      # A chave de assinatura fica nos Secrets do repositório (nunca no código).
+      # O GitHub esconde o valor dos Secrets nos logs automaticamente.
+      - name: Montar a chave de assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PAINEL_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PAINEL_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Faltam os Secrets PAINEL_KEYSTORE_BASE64 e/ou PAINEL_KEYSTORE_PASSWORD (veja o README)."
+            exit 1
+          fi
+          keystore_path="$RUNNER_TEMP/painel-debug.p12"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          echo "PAINEL_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
+
+      - name: Compilar APK de debug
+        env:
+          PAINEL_KEYSTORE_PASSWORD: ${{ secrets.PAINEL_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleDebug
+
+      - name: Dar nome ao APK
+        run: mv app/build/outputs/apk/debug/app-debug.apk painel-debug.apk
+
+      # archive: false → o .apk é enviado direto, sem zip (o nome do artefato = nome do arquivo).
+      # retention-days: 3 → apagado sozinho em 3 dias, pra não lotar os 500 MB do plano grátis.
+      - name: Publicar o APK (fica 3 dias)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: painel-debug.apk
+          archive: false
+          retention-days: 3
+          if-no-files-found: error

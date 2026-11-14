@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Tema do app. Herda do Material do próprio Android (nada de biblioteca),
+      sem barra de título.
+    -->
+    <style name="Theme.Painel" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowShowWallpaper">false</item>
+
+        <!--
+          SEM ANIMAÇÕES: @null tira as animações de abrir/fechar telas deste app,
+          e as transições de conteúdo/activity ficam desligadas.
+          (No código, todo startActivity/finish também chama overridePendingTransition(0, 0).)
+        -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowActivityTransitions">false</item>
+        <item name="android:windowContentTransitions">false</item>
+    </style>
+
+    <!-- Estilo base de texto: fonte Inter e sem o "espaço extra" que o Android põe
+         em cima e embaixo do texto, pra bater com as medidas do HTML. -->
+    <style name="Text" parent="">
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Rótulo dos 5 blocos da fileira: 19px, peso 500. -->
+    <style name="Text.ShortcutLabel">
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <!-- Bloco da fileira de 5 (Rádio, Bluetooth, ...). -->
+    <style name="ShortcutBlock">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_block_radius_22</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Ícone de 40px dos blocos, em ciano. -->
+    <style name="ShortcutIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:tint">@color/accent</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+</resources>

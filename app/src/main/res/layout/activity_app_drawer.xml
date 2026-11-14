@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Gaveta de apps: mesmo estilo da tela inicial (fundo #0B0D10, blocos #15181D).
+  [ cabeçalho: botão Voltar + título "Apps" ]
+  [ grade de 6 colunas com todos os apps, rolagem vertical ]
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:paddingStart="40dp"
+    android:paddingTop="40dp"
+    android:paddingEnd="40dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Botão Voltar: bloco grande (72 de altura) pra ser fácil de acertar dirigindo. -->
+        <LinearLayout
+            android:id="@+id/drawer_back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_block_radius_20"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="28dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_left"
+                android:tint="@color/accent" />
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/inter_medium"
+                android:text="@string/drawer_back"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:fontFamily="@font/inter_semibold"
+            android:letterSpacing="-0.0192"
+            android:text="@string/drawer_title"
+            android:textSize="40sp" />
+    </LinearLayout>
+
+    <!--
+      GridView: componente do próprio Android (sem biblioteca).
+      - listSelector transparente: tira o destaque padrão do Material, que é animado
+        (ripple). O retorno de toque fica por conta da cor do bloco.
+      - overScrollMode never: sem o "brilho" animado ao chegar no fim da lista.
+      - fadeScrollbars false: barra de rolagem fixa, sem animação de sumir.
+      - clipToPadding false + paddingBottom: a última linha não fica colada no rodapé.
+    -->
+    <GridView
+        android:id="@+id/apps_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:drawSelectorOnTop="false"
+        android:fadeScrollbars="false"
+        android:horizontalSpacing="16dp"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="6"
+        android:overScrollMode="never"
+        android:paddingBottom="40dp"
+        android:scrollbarStyle="outsideOverlay"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="16dp" />
+
+    <!-- Mensagem para o caso (improvável) de nenhum app ser encontrado. -->
+    <TextView
+        android:id="@+id/apps_empty_message"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/drawer_empty"
+        android:textColor="@color/text_secondary"
+        android:textSize="22sp"
+        android:visibility="gone" />
+</LinearLayout>

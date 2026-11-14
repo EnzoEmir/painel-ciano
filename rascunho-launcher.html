@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Launcher da central – tela inicial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D10}
+a{color:#22D3EE}a:hover{color:#67E8F9}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 40px; background: #0B0D10; color: #E6E8EB; font-family: Inter, system-ui, sans-serif; display: flex; gap: 32px">
+
+<div style="width: 400px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px">
+<div style="font-size: 132px; font-weight: 300; letter-spacing: -5px; line-height: 1">{{hora}}</div>
+<div style="font-size: 26px; font-weight: 400; color: #9AA3AD">{{data}}</div>
+</div>
+
+<div style="background: #15181D; border-radius: 20px; padding: 24px; display: flex; align-items: center; gap: 20px">
+<sc-if value="{{btConectado}}" hint-placeholder-val="{{ true }}">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: {{accent}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="font-size: 22px; font-weight: 500">{{aparelho}}</div>
+<div style="font-size: 16px; color: {{accent}}">Conectado</div>
+</div>
+</sc-if>
+<sc-if value="{{btDesconectado}}" hint-placeholder-val="{{ false }}">
+<div style="width: 56px; height: 56px; border-radius: 28px; background: #22262D; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 22px; font-weight: 500; color: #C3C9D0">Bluetooth</div>
+<div style="font-size: 16px; color: #9AA3AD">Nenhum aparelho conectado</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<button type="button" aria-label="Abrir Carlink" style="flex: 1; border: none; border-radius: 28px; background: #15181D; color: #E6E8EB; padding: 40px; display: flex; align-items: center; gap: 36px; text-align: left; cursor: pointer">
+<div style="width: 128px; height: 128px; border-radius: 64px; background: {{accent}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg aria-hidden="true" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0B0D10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M10.5 18.5h3"></path><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"></path><path d="M8 7.5a6 6 0 0 1 8 0"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 52px; font-weight: 600; letter-spacing: -1px">Carlink</div>
+<div style="font-size: 22px; color: #9AA3AD">Android Auto</div>
+</div>
+</button>
+
+<div style="height: 200px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<button type="button" style="border: none; border-radius: 22px; background: #15181D; color: #E6E8EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M7 8l10-5"></path><circle cx="8.5" cy="14" r="2.5"></circle><path d="M14 12.5h4"></path><path d="M14 15.5h4"></path></svg>
+<span style="font-size: 19px; font-weight: 500">Rádio</span>
+</button>
+<button type="button" style="border: none; border-radius: 22px; background: #15181D; color: #E6E8EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg>
+<span style="font-size: 19px; font-weight: 500">Bluetooth</span>
+</button>
+<button type="button" style="border: none; border-radius: 22px; background: #15181D; color: #E6E8EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-7"></path><path d="M5 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M19 21v-5"></path><path d="M19 12V3"></path><path d="M2 14h6"></path><path d="M9 8h6"></path><path d="M16 16h6"></path></svg>
+<span style="font-size: 19px; font-weight: 500">Equalizador</span>
+</button>
+<button type="button" style="border: none; border-radius: 22px; background: #15181D; color: #E6E8EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+<span style="font-size: 19px; font-weight: 500">Configurações</span>
+</button>
+<button type="button" style="border: none; border-radius: 22px; background: #15181D; color: #E6E8EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+<span style="font-size: 19px; font-weight: 500">Apps</span>
+</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#22D3EE","options":["#22D3EE","#60A5FA","#F59E0B","#A3E635"]},"btConectado":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { agora: new Date() };
+  }
+  componentDidMount() {
+    this.relogioIntervalo = setInterval(() => this.setState({ agora: new Date() }), 15000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.relogioIntervalo);
+  }
+  renderVals() {
+    const agora = this.state.agora;
+    const hora = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const dataTexto = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const dataFormatada = dataTexto.charAt(0).toUpperCase() + dataTexto.slice(1);
+    const conectado = this.props.btConectado ?? true;
+    return {
+      accent: this.props.accent ?? '#22D3EE',
+      hora: hora,
+      data: dataFormatada,
+      btConectado: conectado,
+      btDesconectado: !conectado,
+      aparelho: 'Meu celular'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Garante finais de linha corretos e que binários nunca sejam alterados pelo Git.
+gradlew      text eol=lf
+*.bat        text eol=crlf
+*.jar        binary
+*.ttf        binary

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Celular com sinal (ícone do Carlink). rect x6 y2 12x20 rx2.5 convertido em path. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8.5,2H15.5A2.5,2.5 0,0 1,18 4.5V19.5A2.5,2.5 0,0 1,15.5 22H8.5A2.5,2.5 0,0 1,6 19.5V4.5A2.5,2.5 0,0 1,8.5 2Z M10.5,18.5h3 M9.5,9.5a3.5,3.5 0,0 1,5 0 M8,7.5a6,6 0,0 1,8 0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

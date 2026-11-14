@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cor do bloco conforme o estado: pressionado = mais escuro; normal = #15181D.
+  ColorStateList não anima: a troca é instantânea.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/block_background_pressed" android:state_pressed="true" />
+    <item android:color="@color/block_background" />
+</selector>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tela inicial: recriação do rascunho-launcher.html.
+  Como o app força a escala (ver MockupScale.kt), 1dp aqui = 1px do rascunho.
+
+  Estrutura (igual ao HTML):
+  [ raiz: padding 40, gap 32 ]
+    ├── coluna esquerda (400 de largura)
+    │     ├── relógio + data (no topo)
+    │     └── cartão do Bluetooth (no rodapé)
+    └── coluna direita (o resto)
+          ├── bloco grande do Carlink (estica pra ocupar a altura que sobrar)
+          └── fileira de 5 blocos (200 de altura, gap 16)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="horizontal"
+    android:padding="40dp">
+
+    <!-- ===================== COLUNA ESQUERDA ===================== -->
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Relógio + data. padding-top: 24px no rascunho. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="24dp">
+
+            <!--
+              Relógio: 132px, peso 300 (Light), letter-spacing -5px.
+              letterSpacing no Android é em "em": -5 / 132 = -0.038.
+              marginTop -14: no HTML o relógio tem line-height 1 (caixa de 132px),
+              mas a caixa natural da Inter é 1,21 x 132 = 160px. A diferença dividida
+              por 2 (14px) é o quanto o texto "sobe" no HTML; aqui compensamos.
+            -->
+            <TextView
+                android:id="@+id/clock_text"
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-14dp"
+                android:fontFamily="@font/inter_light"
+                android:letterSpacing="-0.038"
+                android:textSize="132sp" />
+
+            <!-- Data: 26px, cinza. gap 8 do rascunho menos os 14 da compensação = -6. -->
+            <TextView
+                android:id="@+id/date_text"
+                style="@style/Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="26sp" />
+        </LinearLayout>
+
+        <!-- Espaço flexível: empurra o cartão do Bluetooth pro rodapé
+             (equivale ao justify-content: space-between do HTML). -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Cartão do Bluetooth: fundo #15181D, cantos 20, padding 24, gap 20. Tocável. -->
+        <LinearLayout
+            android:id="@+id/bluetooth_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_block_radius_20"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="24dp">
+
+            <!-- Círculo de 56px (ciano quando conectado, #22262D quando não). -->
+            <FrameLayout
+                android:id="@+id/bluetooth_icon_circle"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_circle_disconnected">
+
+                <ImageView
+                    android:id="@+id/bluetooth_icon"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_bluetooth"
+                    android:tint="@color/text_secondary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Nome do aparelho (ou "Bluetooth"): 22px, peso 500. -->
+                <TextView
+                    android:id="@+id/bluetooth_title"
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_medium"
+                    android:text="@string/bluetooth_no_device_title"
+                    android:textColor="@color/text_disconnected_title"
+                    android:textSize="22sp" />
+
+                <!-- "Conectado" (ciano) ou "Nenhum aparelho conectado" (cinza): 16px. -->
+                <TextView
+                    android:id="@+id/bluetooth_subtitle"
+                    style="@style/Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/bluetooth_no_device_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ===================== COLUNA DIREITA ===================== -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="32dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!--
+          Bloco grande do Carlink: cantos 28, padding 40, gap 36.
+          height 0 + weight 1 = "flex: 1": ocupa a altura que sobrar. É aqui que a
+          barra de sistema da central "come" espaço; o resto mantém o tamanho exato.
+        -->
+        <LinearLayout
+            android:id="@+id/carlink_block"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_block_radius_28"
+            android:clickable="true"
+            android:contentDescription="@string/content_description_open_carlink"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="40dp">
+
+            <!-- Círculo ciano de 128px com o ícone de 60px. -->
+            <FrameLayout
+                android:layout_width="128dp"
+                android:layout_height="128dp"
+                android:background="@drawable/bg_circle_accent">
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_carlink_phone"
+                    android:tint="@color/background" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="36dp"
+                android:orientation="vertical">
+
+                <!-- "Carlink": 52px, peso 600, letter-spacing -1px (-1/52 = -0.0192 em). -->
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_semibold"
+                    android:letterSpacing="-0.0192"
+                    android:text="@string/shortcut_carlink"
+                    android:textSize="52sp" />
+
+                <!-- "Android Auto": 22px, cinza, gap 8. -->
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/shortcut_carlink_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="22sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Fileira de 5 blocos iguais: 200 de altura, gap 16, 24 abaixo do Carlink. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/radio_block"
+                style="@style/ShortcutBlock">
+
+                <ImageView
+                    style="@style/ShortcutIcon"
+                    android:src="@drawable/ic_radio" />
+
+                <TextView
+                    style="@style/Text.ShortcutLabel"
+                    android:text="@string/shortcut_radio" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bluetooth_block"
+                style="@style/ShortcutBlock"
+                android:layout_marginStart="16dp">
+
+                <ImageView
+                    style="@style/ShortcutIcon"
+                    android:src="@drawable/ic_bluetooth_thin" />
+
+                <TextView
+                    style="@style/Text.ShortcutLabel"
+                    android:text="@string/shortcut_bluetooth" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/equalizer_block"
+                style="@style/ShortcutBlock"
+                android:layout_marginStart="16dp">
+
+                <ImageView
+                    style="@style/ShortcutIcon"
+                    android:src="@drawable/ic_equalizer" />
+
+                <TextView
+                    style="@style/Text.ShortcutLabel"
+                    android:text="@string/shortcut_equalizer" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/settings_block"
+                style="@style/ShortcutBlock"
+                android:layout_marginStart="16dp">
+
+                <ImageView
+                    style="@style/ShortcutIcon"
+                    android:src="@drawable/ic_settings" />
+
+                <TextView
+                    style="@style/Text.ShortcutLabel"
+                    android:text="@string/shortcut_settings" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/apps_block"
+                style="@style/ShortcutBlock"
+                android:layout_marginStart="16dp">
+
+                <ImageView
+                    style="@style/ShortcutIcon"
+                    android:src="@drawable/ic_apps" />
+
+                <TextView
+                    style="@style/Text.ShortcutLabel"
+                    android:text="@string/shortcut_apps" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

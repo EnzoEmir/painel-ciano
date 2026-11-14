@@ -1,0 +1,16 @@
+# Saídas de build e caches do Gradle (geradas automaticamente, não vão pro Git).
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Chaves de assinatura: NUNCA no repositório (elas ficam nos Secrets do GitHub).
+*.p12
+*.jks
+*.keystore
+SECRET_*.txt
+
+# Arquivos de IDE.
+.idea/
+*.iml
+.vscode/
