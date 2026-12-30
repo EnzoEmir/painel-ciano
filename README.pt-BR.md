@@ -6,6 +6,10 @@ Launcher Android (tela inicial) feito sob medida para uma central multimídia au
 (plataforma FYT, Android 8.1 / API 27, tela 1280x720). Substitui a tela inicial original por uma
 mais simples, com relógio, estado do Bluetooth e atalhos grandes.
 
+![Desenho da tela inicial: relógio e cartão do Bluetooth à esquerda, atalhos à direita](docs/home-screen.png)
+
+*Desenho da tela inicial, gerado a partir do `rascunho-launcher.html`, que o app reproduz.*
+
 ## O que ele faz
 
 - Mostra hora e data em pt-BR.

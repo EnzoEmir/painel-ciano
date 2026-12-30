@@ -6,6 +6,10 @@ Android launcher (home screen) custom-built for a Fitto car head unit (FYT platf
 API 27, 1280x720 screen). It replaces the stock home screen with a simpler one, with a clock,
 Bluetooth status and large shortcuts.
 
+![Home screen design: clock and Bluetooth card on the left, shortcuts on the right](docs/home-screen.png)
+
+*Home screen design, rendered from `rascunho-launcher.html`, the mockup the app reproduces.*
+
 ## What it does
 
 - Shows the time and date in Brazilian Portuguese.
