@@ -1,12 +1,27 @@
-# Painel_custom_ciano
+# Painel Ciano
 
-Launcher (tela inicial) próprio para a central multimídia Fitto (plataforma FYT, Android 8.1 / API 27, 1280x720).
-Visual recriado a partir de `rascunho-launcher.html`.
+Launcher Android (tela inicial) feito sob medida para uma central multimídia automotiva Fitto
+(plataforma FYT, Android 8.1 / API 27, tela 1280x720). Substitui a tela inicial original por uma
+mais simples, com relógio, estado do Bluetooth e atalhos grandes.
 
-- Kotlin, sem bibliotecas extras (só o Android + a biblioteca padrão do Kotlin).
-- Única permissão: `BLUETOOTH`. Sem permissão de internet.
-- Sem animações, nem nas transições.
-- Compilado no GitHub Actions: nada de Android Studio/SDK no PC.
+## O que ele faz
+
+- Mostra hora e data em pt-BR.
+- Mostra qual celular está conectado por Bluetooth e atualiza na hora quando isso muda.
+- Abre Carlink (Android Auto), rádio, Bluetooth, equalizador e configurações com um toque.
+- Tem uma gaveta com todos os apps instalados, em ordem alfabética.
+- Avisa quando um app não existe ou está desativado, em vez de travar.
+
+## Decisões técnicas
+
+- **Kotlin sem bibliotecas extras:** só o Android e a biblioteca padrão do Kotlin.
+- **Permissão mínima:** apenas `BLUETOOTH`. Sem permissão de internet.
+- **Sem animações**, nem nas transições entre telas.
+- **Nada rodando em segundo plano:** o app só escuta relógio e Bluetooth enquanto a tela inicial está visível.
+- **Layout fiel ao rascunho:** a densidade é ajustada só dentro do app, para 1dp equivaler a 1px do
+  desenho original (`rascunho-launcher.html`).
+- **Build na nuvem:** o GitHub Actions compila e assina o APK, com as actions fixadas por SHA e a chave
+  guardada nos Secrets.
 
 ## Estrutura
 
@@ -26,12 +41,12 @@ app/src/main/java/com/enzoemir/painel/
   MockupScale.kt              → faz 1dp = 1px do rascunho em qualquer densidade
   MockupScaledActivity.kt     → base das telas (escala + abrir/fechar sem animação)
 app/src/main/res/             → layouts, cores, textos, ícones (vetores) e fontes Inter
-licencas/                     → licença da fonte Inter (SIL OFL 1.1)
+licencas/                     → licenças da fonte Inter e dos ícones Lucide
 ```
 
 ## 1. Configurar a chave de assinatura (uma vez só)
 
-A chave foi gerada em `~/painel-chave-assinatura/` (fora do projeto, de propósito).
+A chave fica em `~/painel-chave-assinatura/` (fora do projeto, de propósito).
 **Faça backup dessa pasta.** Se perder a chave, dá pra gerar outra, mas aí é preciso desinstalar o app uma vez.
 
 No GitHub: repositório → **Settings → Secrets and variables → Actions → New repository secret**. Crie dois:
@@ -88,3 +103,11 @@ Ou desinstale este app (`adb uninstall com.enzoemir.painel`) e o Android volta a
 | `res/font/inter_semibold.ttf` | `extras/ttf/Inter-SemiBold.ttf` do zip | `78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3` | |
 
 A distribuição do Gradle baixada durante o build é verificada pelo `distributionSha256Sum` em `gradle/wrapper/gradle-wrapper.properties`.
+
+## Licenças
+
+- Código: [MIT](LICENSE).
+- Fonte Inter: [SIL OFL 1.1](licencas/Inter-OFL-LICENSE.txt).
+- Ícones de configurações e de voltar: [Lucide](licencas/Lucide-LICENSE.txt) (ISC; o de voltar vem do Feather, MIT).
+
+Projeto pessoal, sem vínculo com Fitto, FYT, Carlink ou Google. As marcas citadas pertencem aos seus donos.
